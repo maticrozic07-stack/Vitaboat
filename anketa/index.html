@@ -1,0 +1,269 @@
+<title>Moje branje</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;700&display=swap">
+<style>
+/* Layout: ena velika kartica = eno vprašanje, kot stran v slikanici; napredek kot knjige na polici */
+:root{
+  --bg:#eef6fb; --card:#ffffff; --ink:#1f3347; --muted:#5d7387;
+  --sky:#2f8fd8; --sky-soft:#d7ebf9; --sun:#ffc93c; --sun-soft:#fff2c7;
+  --ok:#2e9d62; --line:#c9dcea;
+  --display:"Baloo 2","Comic Sans MS",system-ui,sans-serif;
+  --body:"Nunito",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#12202d; --card:#1b2d3d; --ink:#e8f1f8; --muted:#9fb4c6;
+  --sky:#5fb2f0; --sky-soft:#21405a; --sun:#ffd257; --sun-soft:#3d3520;
+  --ok:#5cc98d; --line:#2e475d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#12202d; --card:#1b2d3d; --ink:#e8f1f8; --muted:#9fb4c6;
+  --sky:#5fb2f0; --sky-soft:#21405a; --sun:#ffd257; --sun-soft:#3d3520;
+  --ok:#5cc98d; --line:#2e475d; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 40px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--sky);margin:0;line-height:1.1}
+.brand small{display:block;font-family:var(--body);font-weight:600;font-size:.8rem;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.shelf{display:flex;gap:4px;align-items:flex-end;height:34px;padding:0 6px;border-bottom:4px solid var(--line);border-radius:2px}
+.shelf span{width:12px;height:22px;border-radius:3px 3px 0 0;background:var(--line);transition:height .25s,background .25s}
+.shelf span.done{background:var(--sky);height:28px}
+.shelf span.now{background:var(--sun);height:32px}
+.card{background:var(--card);border-radius:22px;padding:26px 22px;box-shadow:0 6px 0 var(--line);display:flex;flex-direction:column;gap:18px}
+.step{font-weight:700;color:var(--muted);font-size:.85rem;letter-spacing:.06em;text-transform:uppercase}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,5vw,2rem);line-height:1.15;margin:0;text-wrap:balance}
+.hint{color:var(--muted);margin:-8px 0 0;font-size:.95rem}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px 14px;border-radius:16px;border:3px solid var(--line);
+  background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:1.05rem;text-align:left;cursor:pointer;transition:transform .1s,border-color .15s,background .15s}
+.opt:hover{border-color:var(--sky)}
+.opt:active{transform:scale(.97)}
+.opt:focus-visible,.btn:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.opt[aria-pressed="true"]{border-color:var(--sky);background:var(--sky-soft)}
+.opt .ic{font-size:1.6rem;line-height:1;flex:none}
+.opt .tick{margin-left:auto;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none}
+.opt[aria-pressed="true"] .tick{background:var(--sky);border-color:var(--sky);box-shadow:inset 0 0 0 3px var(--card)}
+label.lbl{font-weight:700;display:block;margin-bottom:6px}
+input[type=text],textarea{width:100%;font:inherit;padding:12px 14px;border-radius:14px;border:3px solid var(--line);background:var(--card);color:var(--ink)}
+textarea{min-height:96px;resize:vertical}
+.nav{display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.btn{font:inherit;font-family:var(--display);font-weight:800;font-size:1.15rem;padding:10px 24px;border-radius:999px;border:0;cursor:pointer;min-height:52px}
+.btn.go{background:var(--sun);color:#3a2a00;box-shadow:0 4px 0 #d9a514}
+.btn.go:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.back{background:transparent;color:var(--muted);border:3px solid var(--line)}
+.btn.small{font-size:.95rem;min-height:40px;padding:6px 16px}
+.note{background:var(--sun-soft);border-radius:16px;padding:14px 16px;font-size:.95rem}
+.note b{display:block;margin-bottom:2px}
+.big{font-size:4rem;line-height:1;text-align:center}
+.center{text-align:center}
+.err{color:#c0392b;font-weight:700}
+.copybox{white-space:pre-wrap;font-size:.85rem;background:var(--bg);border-radius:12px;padding:12px;max-height:240px;overflow:auto}
+/* rezultati */
+.res{display:flex;flex-direction:column;gap:22px}
+.res h3{font-family:var(--display);font-size:1.15rem;margin:0 0 8px;line-height:1.2}
+.bar{display:grid;grid-template-columns:minmax(0,9rem) 1fr 2.5rem;gap:8px;align-items:center;font-size:.92rem;margin-bottom:4px}
+.bar .t{overflow-wrap:anywhere}
+.bar .track{height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;background:var(--sky);border-radius:7px}
+.bar .n{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+.others{font-size:.88rem;color:var(--muted);margin:4px 0 0;padding-left:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <h1 class="brand"><small>Vprašalnik o bralnih izkušnjah</small>Moje branje</h1>
+    <div class="shelf" id="shelf" aria-hidden="true"></div>
+  </header>
+  <main class="card" id="card" aria-live="polite"></main>
+  <div class="center" id="adminBar" hidden><button class="btn back small" id="toggleRes" type="button">Poglej rezultate</button></div>
+</div>
+
+<script>
+const Q = [
+  {id:"spol", q:"Si deček ali deklica?", opts:[["Deček","👦"],["Deklica","👧"]]},
+  {id:"rad", q:"Kako rad/a bereš?", opts:[["Zelo, zelo","🤩"],["Zelo","😊"],["Tako, tako","😐"],["Ne maram","😕"],["Ne vem","🤷"]]},
+  {id:"poslusa", q:"Kdo te največkrat posluša, ko glasno bereš?", hint:"Lahko izbereš več.", multi:true,
+    opts:[["Ati","👨"],["Mami","👩"],["Dedek","👴"],["Babica","👵"],["Sestra","👧"],["Brat","👦"]], other:true},
+  {id:"kje", q:"Kje najpogosteje glasno bereš?", opts:[["V kuhinji","🍳"],["V svoji sobi","🚪"],["Na postelji","🛏️"]], other:true},
+  {id:"kdaj", q:"Kdaj najpogosteje bereš?", opts:[["Ko pridem iz šole","🎒"],["Po kosilu","🍽️"],["Zvečer","🌙"]], other:true},
+  {id:"zmota", q:"Kaj naredi poslušalec, če se pri branju zmotiš?", opts:[["Me popravi","✏️"],["Potolče me po rami","🤚"],["Nič","🤐"]], other:true},
+  {id:"spomni", q:"Kdo se najpogosteje spomni na tvoj trening branja?", opts:[["Jaz","🙋"],["Ati","👨"],["Mami","👩"]], other:true},
+  {id:"pozabis", q:"Kaj narediš, če pozabiš brati?", opts:[["Naslednji dan berem dlje","⏰"],["Starši mi vseeno podpišejo bralni list","🖊️"]], other:true},
+  {id:"izbere", q:"Kdo ti izbere knjigo za branje?", opts:[["Sam/a","🙋"],["Ati","👨"],["Mami","👩"],["Sestra ali brat","👫"]], other:true},
+  {id:"pocutje", q:"Kako se počutiš, ko končaš z glasnim branjem?", opts:[["Veselo","😄"],["Utrujeno","😴"],["Nič posebnega","😶"],["Slabo","😞"]]},
+  {id:"vidis", q:"Koga najpogosteje vidiš, da bere?", hint:"Lahko izbereš več.", multi:true,
+    opts:[["Mami","👩"],["Ati","👨"],["Sestro ali brata","👫"],["Babi ali dedija","👵"]], other:true},
+  {id:"pomembno", q:"Se ti zdi branje pomembno?", opts:[["Da","👍"],["Ne","👎"]], why:true},
+];
+const OTHER = "Drugo";
+const N = Q.length;
+let step = -1;               // -1 = uvod, N = konec
+let ans = {};                // id -> {v: string|string[], other:"", why:""}
+let mode = "survey";
+let db = null, user = null, saved = false;
+
+const $ = s => document.querySelector(s);
+const el = (tag, props={}, kids=[]) => { const e=document.createElement(tag); Object.assign(e, props); kids.forEach(k=>e.append(k)); return e; };
+
+function shelf(){
+  const s=$("#shelf"); s.replaceChildren();
+  for(let i=0;i<N;i++){ const b=el("span"); if(i<step) b.className="done"; else if(i===step) b.className="now"; s.append(b); }
+}
+
+function a(id){ return ans[id] || (ans[id]={v:Q.find(q=>q.id===id).multi?[]:"",other:"",why:""}); }
+function answered(q){
+  const x=a(q.id);
+  const vals = q.multi? x.v : (x.v?[x.v]:[]);
+  if(!vals.length) return false;
+  if(vals.includes(OTHER) && !x.other.trim()) return false;
+  return true;
+}
+
+function render(){
+  shelf();
+  const c=$("#card"); c.replaceChildren();
+  if(mode==="results") return renderResults(c);
+  if(step<0) return renderIntro(c);
+  if(step>=N) return renderEnd(c);
+  const q=Q[step], x=a(q.id);
+  c.append(el("div",{className:"step",textContent:`Vprašanje ${step+1} od ${N}`}));
+  c.append(el("h2",{textContent:q.q}));
+  if(q.hint) c.append(el("p",{className:"hint",textContent:q.hint}));
+  const opts=el("div",{className:"opts"});
+  const all=[...q.opts]; if(q.other) all.push([OTHER,"✨"]);
+  all.forEach(([t,ic])=>{
+    const sel = q.multi? x.v.includes(t) : x.v===t;
+    const b=el("button",{type:"button",className:"opt"},[el("span",{className:"ic",textContent:ic}),el("span",{textContent:t}),el("span",{className:"tick"})]);
+    b.setAttribute("aria-pressed",sel);
+    b.onclick=()=>{
+      if(q.multi){ x.v = sel? x.v.filter(v=>v!==t) : [...x.v,t]; }
+      else x.v = t;
+      render();
+      if(t===OTHER && !sel) setTimeout(()=>$("#other")?.focus(),0);
+    };
+    opts.append(b);
+  });
+  c.append(opts);
+  const hasOther = q.multi? x.v.includes(OTHER) : x.v===OTHER;
+  if(hasOther){
+    const inp=el("input",{type:"text",id:"other",value:x.other,placeholder:"Napiši ali povej mami/atiju, naj napiše"});
+    inp.oninput=()=>{x.other=inp.value; $("#next").disabled=!answered(q);};
+    c.append(el("div",{},[el("label",{className:"lbl",htmlFor:"other",textContent:"Kaj drugega?"}),inp]));
+  }
+  if(q.why){
+    const ta=el("textarea",{id:"why",value:x.why,placeholder:"Npr. ker se naučim novih stvari …"});
+    ta.oninput=()=>{x.why=ta.value;};
+    c.append(el("div",{},[el("label",{className:"lbl",htmlFor:"why",textContent:"Zakaj? (ni obvezno)"}),ta]));
+  }
+  const back=el("button",{type:"button",className:"btn back",textContent:"← Nazaj"}); back.onclick=()=>{step--;render();};
+  const next=el("button",{type:"button",id:"next",className:"btn go",textContent: step===N-1?"Končaj ✓":"Naprej →"});
+  next.disabled=!answered(q); next.onclick=()=>{step++; if(step===N) submit(); render();};
+  c.append(el("div",{className:"nav"},[back,next]));
+}
+
+function renderIntro(c){
+  c.append(el("div",{className:"big",textContent:"📚"}));
+  c.append(el("h2",{className:"center",textContent:"Pozdravljen/a! Povej nam, kako ti gre branje."}));
+  c.append(el("p",{className:"center",textContent:`Čaka te ${N} kratkih vprašanj. Ni pravilnih in napačnih odgovorov. Klikni tisto, kar je res zate.`}));
+  c.append(el("div",{className:"note"},[el("b",{textContent:"Za starše"}),
+    document.createTextNode("Otroku preberite vprašanja na glas in mu pustite, da sam izbere odgovor. Če otrok potrebuje pomoč pri pisanju, zapišite njegove besede. Odgovori so anonimni.")]));
+  const go=el("button",{type:"button",className:"btn go",textContent:"Začnimo! →"}); go.onclick=()=>{step=0;render();};
+  c.append(el("div",{className:"nav",style:"justify-content:center"},[go]));
+}
+
+function payload(){
+  const out={ustvarjeno:new Date().toISOString()};
+  Q.forEach(q=>{ const x=a(q.id); out[q.id]=x.v; if(x.other.trim()) out[q.id+"_drugo"]=x.other.trim(); if(q.why && x.why.trim()) out[q.id+"_zakaj"]=x.why.trim(); });
+  return out;
+}
+function plainText(){
+  return Q.map((q,i)=>{ const x=a(q.id); let v=q.multi?x.v.join(", "):x.v; if(x.other.trim()) v+=` (${x.other.trim()})`; if(x.why.trim()) v+=` – zakaj: ${x.why.trim()}`; return `${i+1}. ${q.q}\n   ${v}`; }).join("\n");
+}
+
+let saveState="idle";
+async function submit(){
+  if(saved) return;
+  if(!db||!user){ saveState="offline"; return; }
+  saveState="saving"; render();
+  try{
+    const uid = await user.id();
+    const ref = db.collection("odgovori").doc(uid);
+    const snap = await ref.get();
+    const prev = (snap.exists && Array.isArray(snap.data().otroci)) ? snap.data().otroci : [];
+    await ref.set({otroci:[...prev, payload()]});
+    saved=true; saveState="ok";
+  }
+  catch(e){ saveState="error"; }
+  render();
+}
+
+function renderEnd(c){
+  c.append(el("div",{className:"big",textContent: saveState==="saving"?"⏳":"🌟"}));
+  c.append(el("h2",{className:"center",textContent:"Bravo, to je to!"}));
+  if(saveState==="saving") c.append(el("p",{className:"center",textContent:"Shranjujem odgovore …"}));
+  if(saveState==="ok") c.append(el("p",{className:"center",textContent:"Hvala! Tvoji odgovori so shranjeni. Zdaj pa po knjigo. 📖"}));
+  if(saveState==="error"||saveState==="offline"){
+    c.append(el("p",{className:saveState==="error"?"err center":"center",textContent: saveState==="error"
+      ? "Odgovorov ni bilo mogoče shraniti. Poskusite znova ali spodnje odgovore kopirajte in jih pošljite učiteljici."
+      : "Ta pogled ne more shraniti odgovorov (morda niste prijavljeni). Odgovore kopirajte in jih pošljite učiteljici."}));
+    const box=el("div",{className:"copybox",id:"copybox",textContent:plainText()});
+    c.append(box);
+    const row=el("div",{className:"nav",style:"justify-content:center"});
+    const cp=el("button",{type:"button",className:"btn back small",textContent:"Kopiraj odgovore"});
+    cp.onclick=()=>{ navigator.clipboard.writeText(plainText()).then(()=>cp.textContent="Kopirano ✓").catch(()=>{const r=document.createRange();r.selectNodeContents(box);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent="Označeno, pritisnite Ctrl+C";}); };
+    row.append(cp);
+    if(saveState==="error"){ const re=el("button",{type:"button",className:"btn go small",textContent:"Poskusi znova"}); re.onclick=submit; row.append(re); }
+    c.append(row);
+  }
+  const again=el("button",{type:"button",className:"btn back small",textContent:"Izpolni za drugega otroka"});
+  again.onclick=()=>{ans={};step=-1;saved=false;saveState="idle";render();};
+  c.append(el("div",{className:"nav",style:"justify-content:center"},[again]));
+}
+
+/* ---- rezultati (samo urednik) ---- */
+let rows=null, unsub=null, resErr=false;
+function renderResults(c){
+  c.append(el("div",{className:"step",textContent:"Pregled za učiteljico"}));
+  c.append(el("h2",{textContent: rows? `Rezultati · ${rows.length} ${rows.length===1?"odgovor":rows.length===2?"odgovora":rows.length<5?"odgovori":"odgovorov"}` : "Rezultati"}));
+  if(resErr){ c.append(el("p",{className:"err",textContent:"Rezultatov ni bilo mogoče naložiti. Osvežite stran."})); return; }
+  if(!rows){ c.append(el("p",{textContent:"Nalagam …"})); return; }
+  if(!rows.length){ c.append(el("p",{textContent:"Še ni odgovorov. Ko bo prvi otrok končal anketo, se bodo rezultati prikazali tukaj."})); return; }
+  const res=el("div",{className:"res"});
+  Q.forEach((q,i)=>{
+    const counts={}; [...q.opts.map(o=>o[0]), ...(q.other?[OTHER]:[])].forEach(t=>counts[t]=0);
+    const others=[], whys=[];
+    rows.forEach(r=>{ const v=r[q.id]; (Array.isArray(v)?v:(v?[v]:[])).forEach(t=>{ if(typeof t==="string") counts[t]=(counts[t]||0)+1; });
+      if(typeof r[q.id+"_drugo"]==="string") others.push(r[q.id+"_drugo"]); if(typeof r[q.id+"_zakaj"]==="string") whys.push(r[q.id+"_zakaj"]); });
+    const max=Math.max(1,...Object.values(counts));
+    const sec=el("section",{},[el("h3",{textContent:`${i+1}. ${q.q}`})]);
+    Object.entries(counts).forEach(([t,n])=>{
+      const fill=el("div",{className:"fill"}); fill.style.width=(n/max*100)+"%";
+      sec.append(el("div",{className:"bar"},[el("span",{className:"t",textContent:t}),el("div",{className:"track"},[fill]),el("span",{className:"n",textContent:n})]));
+    });
+    if(others.length) sec.append(el("ul",{className:"others"},others.map(o=>el("li",{textContent:"Drugo: "+o}))));
+    if(whys.length) sec.append(el("ul",{className:"others"},whys.map(o=>el("li",{textContent:"Zakaj: "+o}))));
+    res.append(sec);
+  });
+  c.append(res);
+}
+function loadResults(){
+  if(unsub||!db) return;
+  const t=setTimeout(()=>{ if(!rows){resErr=true;render();} },10000);
+  unsub=db.collection("odgovori").onSnapshot(s=>{ clearTimeout(t); rows=s.docs.flatMap(d=>{const o=d.data()?.otroci; return Array.isArray(o)?o.filter(x=>x&&typeof x==="object"):[];}); resErr=false; if(mode==="results") render(); },
+    ()=>{ clearTimeout(t); resErr=true; if(mode==="results") render(); });
+}
+$("#toggleRes").onclick=()=>{
+  mode = mode==="results"?"survey":"results";
+  $("#toggleRes").textContent = mode==="results"?"Nazaj na anketo":"Poglej rezultate";
+  if(mode==="results") loadResults();
+  render();
+};
+
+render();
+(async()=>{
+  try{ db = await window.claude?.use?.("db"); }catch(e){ db=null; }
+  try{ user = await window.claude?.use?.("user"); }catch(e){ user=null; }
+  try{ if(user && db && await user.canEdit()) $("#adminBar").hidden=false; }catch(e){}
+})();
+</script>
