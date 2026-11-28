@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="sl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>K24 Ultra Trail 2027 · Črna na Koroškem</title>
+<meta name="description" content="K24 Ultra Trail, 6.–8. avgust 2027, Črna na Koroškem. Proge 100 km, 50 km, 24 km in 10 km čez pet koroških vrhov. Prijave so odprte.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1412; --bg2:#121c19; --card:#17231f; --line:#26352f;
+  --text:#eef3f0; --muted:#9db0a7; --accent:#ff6a2b; --accent2:#ffb347; --green:#4fd18b;
+  --r:18px; --max:1180px;
+  --c100:#ff4d2e; --c50:#ff9a2b; --c24:#3fb8ff; --c10:#4fd18b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%;display:block}
+h1,h2,h3,.cond{font-family:"Barlow Condensed",Impact,sans-serif;text-transform:uppercase;letter-spacing:.01em;line-height:1.02}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 20px}
+section{padding:96px 0}
+.eyebrow{color:var(--accent);font-weight:700;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:12px}
+h2{font-size:clamp(2.2rem,5vw,3.6rem);margin-bottom:18px}
+.lead{color:var(--muted);max-width:680px;font-size:1.08rem}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:1rem;transition:transform .15s,box-shadow .15s,background .15s}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 10px 30px -10px var(--accent)}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 16px 36px -10px var(--accent)}
+.btn-ghost{background:rgba(255,255,255,.08);color:var(--text);border:1px solid rgba(255,255,255,.18)}
+.btn-ghost:hover{background:rgba(255,255,255,.14)}
+
+/* NAV */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .25s,border-color .25s;border-bottom:1px solid transparent}
+header.solid{background:rgba(13,20,18,.88);backdrop-filter:blur(12px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:"Barlow Condensed";font-weight:800;font-size:1.5rem}
+.logo img{height:38px;width:auto;filter:drop-shadow(0 2px 6px rgba(0,0,0,.4))}
+.links{display:flex;gap:26px;align-items:center}
+.links a{text-decoration:none;font-weight:500;font-size:.95rem;color:#d6e1dc}
+.links a:hover{color:var(--accent2)}
+.links .btn{padding:10px 20px;font-size:.9rem;color:#fff}
+.burger{display:none;background:none;border:0;color:var(--text);cursor:pointer;padding:8px}
+@media (max-width:900px){
+  .burger{display:block}
+  .links{position:fixed;inset:68px 0 auto 0;flex-direction:column;background:var(--bg);padding:24px;gap:18px;border-bottom:1px solid var(--line);transform:translateY(-130%);transition:transform .3s}
+  .links.open{transform:none}
+}
+
+/* HERO */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 80px;
+  background:radial-gradient(1200px 600px at 80% 10%,rgba(255,106,43,.28),transparent 60%),linear-gradient(180deg,#1b2a3a 0%,#2a2f3a 35%,#4a3a3a 60%,#0d1412 100%)}
+.hero svg.mtn{position:absolute;left:0;right:0;bottom:0;width:100%;height:62%}
+.hero .wrap{position:relative;z-index:2}
+.badge{display:inline-flex;align-items:center;gap:8px;background:rgba(79,209,139,.14);border:1px solid rgba(79,209,139,.4);color:var(--green);padding:7px 14px;border-radius:999px;font-weight:600;font-size:.85rem;margin-bottom:22px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(79,209,139,0)}100%{box-shadow:0 0 0 0 rgba(79,209,139,0)}}
+.hero h1{font-size:clamp(3.4rem,11vw,8.5rem);font-weight:800}
+.hero h1 span{color:var(--accent)}
+.hero .sub{font-size:clamp(1.05rem,2.2vw,1.35rem);color:#e4ece8;max-width:640px;margin:18px 0 30px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-bottom:34px;font-weight:600}
+.meta div{display:flex;align-items:center;gap:8px}
+.meta svg{color:var(--accent2)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.countdown{display:flex;gap:12px;margin-top:46px;flex-wrap:wrap}
+.countdown div{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(6px);border-radius:14px;padding:12px 16px;min-width:82px;text-align:center}
+.countdown b{display:block;font-family:"Barlow Condensed";font-size:2.2rem;line-height:1}
+.countdown small{color:var(--muted);font-size:.72rem;text-transform:uppercase;letter-spacing:.12em}
+
+/* STATS strip */
+.stats{background:var(--accent);color:#fff;padding:26px 0}
+.stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;text-align:center}
+.stats b{font-family:"Barlow Condensed";font-size:2.6rem;display:block;line-height:1}
+.stats span{font-size:.85rem;font-weight:600;opacity:.92}
+@media (max-width:700px){.stats .wrap{grid-template-columns:repeat(2,1fr)}}
+
+/* EARLY BIRD */
+.promo{margin-top:-1px;background:linear-gradient(90deg,#2a1a10,#3b2312);border-bottom:1px solid #4a2d18}
+.promo .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;flex-wrap:wrap}
+.promo p{font-weight:600}
+.promo p em{font-style:normal;color:var(--accent2)}
+
+/* RACES */
+.chooser{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 8px}
+.chip{background:var(--card);border:1px solid var(--line);color:var(--text);padding:9px 16px;border-radius:999px;cursor:pointer;font-weight:600;font-size:.9rem}
+.chip.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.races{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px}
+@media (max-width:1050px){.races{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.races{grid-template-columns:1fr}}
+.race{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,opacity .25s}
+.race:hover{transform:translateY(-4px);border-color:var(--c)}
+.race.dim{opacity:.35}
+.race .top{padding:22px 22px 16px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 30%,transparent),transparent 70%)}
+.race .km{font-family:"Barlow Condensed";font-weight:800;font-size:4rem;line-height:.9;color:var(--c)}
+.race .km small{font-size:1.6rem}
+.race .name{font-weight:700;margin-top:6px}
+.race .tag{display:inline-block;margin-top:8px;font-size:.75rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:var(--muted)}
+.race svg.prof{width:100%;height:56px;display:block}
+.race dl{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:16px 22px;font-size:.9rem}
+.race dt{color:var(--muted);font-size:.74rem;text-transform:uppercase;letter-spacing:.08em}
+.race dd{font-weight:700}
+.race p.desc{padding:0 22px;color:var(--muted);font-size:.9rem;flex:1}
+.race .foot{display:flex;align-items:center;justify-content:space-between;padding:18px 22px;border-top:1px solid var(--line);margin-top:16px}
+.price b{font-family:"Barlow Condensed";font-size:2rem}
+.price small{display:block;color:var(--muted);font-size:.72rem}
+.race .go{background:var(--c);color:#111;padding:10px 16px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.88rem}
+.race .more{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font-size:.85rem;padding:0 22px 18px;text-align:left}
+
+/* compare table */
+.tbl{overflow-x:auto;margin-top:40px;border:1px solid var(--line);border-radius:var(--r)}
+table{width:100%;border-collapse:collapse;min-width:640px}
+th,td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);font-size:.93rem}
+th{background:var(--bg2);font-weight:600;color:var(--muted);font-size:.78rem;text-transform:uppercase;letter-spacing:.08em}
+tr:last-child td{border-bottom:0}
+td.now{background:rgba(255,106,43,.12);font-weight:700;color:var(--accent2)}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px;vertical-align:middle}
+
+/* SCHEDULE */
+.alt{background:var(--bg2)}
+.days{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;margin-top:36px}
+@media (max-width:800px){.days{grid-template-columns:1fr}}
+.day{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.day h3{font-size:1.8rem;margin-bottom:16px}
+.day h3 small{display:block;font-family:Inter;text-transform:none;font-size:.85rem;color:var(--muted);font-weight:500;letter-spacing:0;margin-top:4px}
+.ev{display:grid;grid-template-columns:72px 1fr;gap:14px;padding:12px 0;border-top:1px dashed var(--line)}
+.ev:first-of-type{border-top:0}
+.ev time{font-family:"Barlow Condensed";font-weight:700;font-size:1.4rem;color:var(--accent2)}
+.ev b{display:block}
+.ev span{color:var(--muted);font-size:.88rem}
+
+/* ROUTE 100 */
+.route{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;margin-top:36px;align-items:start}
+@media (max-width:900px){.route{grid-template-columns:1fr}}
+.cp{position:relative;padding-left:30px}
+.cp:before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:linear-gradient(var(--accent),var(--c24))}
+.cp li{list-style:none;position:relative;padding:8px 0 14px}
+.cp li:before{content:"";position:absolute;left:-26px;top:14px;width:12px;height:12px;border-radius:50%;background:var(--bg2);border:2px solid var(--accent)}
+.cp li.water:before{border-color:var(--c24)}
+.cp li.end:before{background:var(--accent)}
+.cp .row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cp b{font-weight:700}
+.cp .k{color:var(--muted);font-variant-numeric:tabular-nums}
+.cp .lim{font-size:.78rem;background:rgba(255,106,43,.15);color:var(--accent2);padding:2px 8px;border-radius:6px;font-weight:600}
+.cp .t{font-size:.8rem;color:var(--muted)}
+.peaks{display:grid;gap:12px}
+.peak{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.peak b{font-family:"Barlow Condensed";font-size:1.5rem}
+.peak span{color:var(--muted);font-size:.9rem}
+.note{background:var(--card);border-left:3px solid var(--accent);padding:16px 18px;border-radius:0 12px 12px 0;color:#d5e0db;font-size:.93rem;margin-top:16px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.dl a{font-size:.85rem;padding:9px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600}
+.dl a:hover{border-color:var(--accent)}
+
+/* GEAR */
+.gear{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:30px}
+.gear label{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:border-color .2s,background .2s}
+.gear input{appearance:none;width:22px;height:22px;border-radius:7px;border:2px solid var(--muted);flex:none;display:grid;place-items:center;cursor:pointer}
+.gear input:checked{background:var(--green);border-color:var(--green)}
+.gear input:checked:after{content:"✓";color:#0d1412;font-weight:800;font-size:.85rem}
+.gear label:has(input:checked){border-color:rgba(79,209,139,.5);background:rgba(79,209,139,.07)}
+.gear small{display:block;color:var(--muted);font-size:.78rem}
+.progress{margin-top:22px;display:flex;align-items:center;gap:14px}
+.bar{flex:1;height:10px;background:var(--card);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),#9cf0c0);transition:width .3s}
+
+/* INFO cards */
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:36px}
+@media (max-width:900px){.grid3{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h3{font-size:1.6rem;margin-bottom:10px}
+.card p,.card li{color:var(--muted);font-size:.94rem}
+.card ul{padding-left:18px;margin-top:6px}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,106,43,.14);color:var(--accent);margin-bottom:16px}
+.incl{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:26px}
+.incl div{display:flex;gap:10px;align-items:flex-start;font-size:.94rem}
+.incl div:before{content:"✓";color:var(--green);font-weight:800}
+
+/* FAQ */
+.faq{margin-top:30px;max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font-weight:600;font-size:1.05rem;position:relative}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";position:absolute;right:6px;top:14px;font-size:1.6rem;color:var(--accent);transition:transform .2s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{color:var(--muted);padding:0 0 20px;max-width:760px}
+
+/* team / contact */
+.team{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:30px}
+@media (max-width:700px){.team{grid-template-columns:1fr}}
+.person{display:flex;gap:18px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.person img{width:84px;height:84px;border-radius:50%;object-fit:cover;background:var(--line)}
+.person b{font-size:1.1rem;display:block}
+.person span{color:var(--muted);font-size:.88rem;display:block}
+.person a{color:var(--accent2);font-weight:600;text-decoration:none;font-size:.95rem}
+.sponsors{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.sponsors a{padding:10px 16px;border-radius:12px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.9rem;color:#cfdad5}
+.sponsors a:hover{border-color:var(--accent);color:#fff}
+
+.final{text-align:center;background:radial-gradient(700px 300px at 50% 0,rgba(255,106,43,.25),transparent 70%),var(--bg2)}
+.final h2{font-size:clamp(2.6rem,7vw,5rem)}
+.final .lead{margin:0 auto 30px}
+
+footer{border-top:1px solid var(--line);padding:46px 0 30px;color:var(--muted);font-size:.9rem}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+@media (max-width:800px){footer .cols{grid-template-columns:1fr}}
+footer h4{color:var(--text);margin-bottom:10px}
+footer a{color:var(--muted);text-decoration:none;display:block;padding:3px 0}
+footer a:hover{color:var(--accent2)}
+.bottom{margin-top:30px;padding-top:20px;border-top:1px solid var(--line);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:.82rem}
+
+.sticky-cta{display:none}
+@media (max-width:700px){
+  .sticky-cta{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  footer{padding-bottom:90px}
+}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo"><img src="https://k24trail.si/wp-content/uploads/2024/02/k24_logo-300x147.png" alt="K24 Ultra Trail" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'K24'}))"></a>
+    <nav class="links" id="links">
+      <a href="#proge">Proge</a>
+      <a href="#program">Program</a>
+      <a href="#trasa">Trasa 100 km</a>
+      <a href="#oprema">Oprema</a>
+      <a href="#info">Info</a>
+      <a href="#faq">Vprašanja</a>
+      <a href="#kontakt">Kontakt</a>
+      <a href="https://k24trail.si/en/home/" title="English">EN</a>
+      <a class="btn btn-primary" href="https://k24trail.si/skripte/prijave/">Prijavi se</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Meni" aria-expanded="false">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <svg class="mtn" viewBox="0 0 1440 600" preserveAspectRatio="none" aria-hidden="true">
+    <path fill="#3a3f4a" opacity=".55" d="M0 330 L120 260 L230 300 L360 170 L470 260 L560 210 L690 120 L800 230 L900 180 L1010 260 L1130 140 L1250 230 L1360 190 L1440 240 V600 H0Z"/>
+    <path fill="#22302c" d="M0 420 L140 330 L260 380 L400 250 L520 350 L640 300 L760 200 L880 330 L1000 280 L1120 360 L1240 260 L1360 330 L1440 300 V600 H0Z"/>
+    <path fill="#15201d" d="M0 500 L160 430 L300 470 L460 380 L600 460 L760 400 L920 470 L1080 410 L1240 470 L1440 420 V600 H0Z"/>
+    <path fill="#0d1412" d="M0 560 L240 520 L480 550 L720 515 L960 550 L1200 520 L1440 545 V600 H0Z"/>
+    <path d="M690 120 L720 150 L705 152 L690 140 L676 150 L664 146Z M1130 140 L1160 170 L1144 168 L1130 158 L1116 168 L1104 162Z" fill="#e7ecef" opacity=".6"/>
+  </svg>
+  <div class="wrap">
+    <div class="badge"><i></i> Prijave za 2027 so odprte</div>
+    <h1>K24 <span>Ultra</span><br>Trail 2027</h1>
+    <p class="sub">Najbolj nora dirka po koroških vrhovih. Pet vrhov, dva dvatisočaka in tek skozi rudnik pod Peco.</p>
+    <div class="meta">
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>6.–8. avgust 2027</div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Črna na Koroškem, Slovenija</div>
+      <div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 20l6-10 4 6 3-4 5 8z"/></svg>10 · 24 · 50 · 100 km</div>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-primary" href="https://k24trail.si/skripte/prijave/">Prijavi se zdaj →</a>
+      <a class="btn btn-ghost" href="#proge">Izberi svojo progo</a>
+    </div>
+    <div class="countdown" id="cd" aria-label="Odštevanje do starta 100 km">
+      <div><b id="cd-d">–</b><small>dni</small></div>
+      <div><b id="cd-h">–</b><small>ur</small></div>
+      <div><b id="cd-m">–</b><small>min</small></div>
+      <div><b id="cd-s">–</b><small>sek</small></div>
+    </div>
+  </div>
+</section>
+
+<div class="promo" id="promo">
+  <div class="wrap">
+    <p>🔥 <em id="promo-text">Zgodnja prijava do 31. 12. 2026</em> — najnižje štartnine (100 km že za 100 €).</p>
+    <a class="btn btn-primary" style="padding:10px 18px;font-size:.9rem" href="https://k24trail.si/skripte/prijave/">Ujemi ceno</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="wrap">
+    <div><b>700+</b><span>udeležencev</span></div>
+    <div><b>5</b><span>koroških vrhov</span></div>
+    <div><b>5420 m</b><span>vzpona na 100 km</span></div>
+    <div><b>od 2000</b><span>tradicija izziva K24</span></div>
+  </div>
+</div>
+
+<!-- RACES -->
+<section id="proge">
+  <div class="wrap">
+    <p class="eyebrow">Proge</p>
+    <h2>Katera proga je zate?</h2>
+    <p class="lead">Od prvega trail teka do ultra izziva čez noč. Izberi svojo raven in takoj vidiš, katera proga ti ustreza.</p>
+    <div class="chooser" role="group" aria-label="Filtriraj po izkušnjah">
+      <button class="chip on" data-lvl="all">Vse proge</button>
+      <button class="chip" data-lvl="zacetnik">Začetnik / pohodnik</button>
+      <button class="chip" data-lvl="tekac">Redni tekač</button>
+      <button class="chip" data-lvl="ultra">Izkušen ultra tekač</button>
+    </div>
+
+    <div class="races" id="races"></div>
+
+    <div class="tbl reveal">
+      <table>
+        <thead><tr><th>Štartnina</th><th>Zgodnja<br><span style="text-transform:none;letter-spacing:0">do 31. 12. 2026</span></th><th>Redna<br><span style="text-transform:none;letter-spacing:0">1. 1. – 31. 5. 2027</span></th><th>Pozna<br><span style="text-transform:none;letter-spacing:0">1. 6. – 31. 7. 2027</span></th></tr></thead>
+        <tbody id="fees"></tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:.85rem;margin-top:12px">Prijava je potrjena, ko je štartnina prejeta na račun organizatorja. Mesta se zapolnjujejo po vrstnem redu plačil. Elitni tekači z UTMB indeksom imajo popust ali brezplačen štart (<a href="#faq">več v vprašanjih</a>).</p>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="program" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Program</p>
+    <h2>Vikend v Črni</h2>
+    <p class="lead">Vsi starti in cilji so pri Kulturnem domu Črna na Koroškem. Štartno številko prevzameš osebno z osebnim dokumentom.</p>
+    <div class="days">
+      <div class="day reveal">
+        <h3>Petek<small>6. avgust 2027</small></h3>
+        <div class="ev"><time>10:00</time><div><b>Prevzem štartnih številk</b><span>10 km do 16:00 · ostale proge do 21:00</span></div></div>
+        <div class="ev"><time>17:00</time><div><b>Start 10 km · Friday shorty</b><span>Hitra večerna proga čez Pikovo</span></div></div>
+        <div class="ev"><time>20:00</time><div><b>Razglasitev 10 km</b><span>Kulturni dom Črna</span></div></div>
+        <div class="ev"><time>21:00</time><div><b>Oddaja vreč za 100 km</b><span>Organizator jih prevzame 1 uro pred startom</span></div></div>
+        <div class="ev"><time>22:00</time><div><b>Start 100 km · K24 trail</b><span>Nočni start, 28 ur časovne omejitve</span></div></div>
+      </div>
+      <div class="day reveal">
+        <h3>Sobota<small>7. avgust 2027</small></h3>
+        <div class="ev"><time>05:00</time><div><b>Prevzem štartnih številk</b><span>50 km do 06:00 · 24 km do 14:00</span></div></div>
+        <div class="ev"><time>07:00</time><div><b>Start 50 km · Gorski maraton</b><span>14 ur časovne omejitve</span></div></div>
+        <div class="ev"><time>15:00</time><div><b>Start 24 km</b><span>Skozi rudnik Podzemlje Pece</span></div></div>
+        <div class="ev"><time>do<br>02:00</time><div><b>Zadnji 100 km tekači v cilju</b><span>Časovna omejitev: nedelja ob 02:00</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE 100 -->
+<section id="trasa">
+  <div class="wrap">
+    <p class="eyebrow">Trasa 100 km</p>
+    <h2>Pot čez pet vrhov</h2>
+    <p class="lead">Ogrevanje skozi vas, nato približno 6 km po opuščenem rudniškem rovu pod Peco. Sledijo Peca, Olševa, Raduha, Smrekovec in Uršlja gora, preden se vrneš v Črno.</p>
+    <div class="route">
+      <ol class="cp reveal">
+        <li><div class="row"><b>Start · Črna na Koroškem</b><span class="k">0 km</span></div><span class="t">Petek 22:00</span></li>
+        <li><div class="row"><b>Dom na Peci</b><span class="k">16 km</span></div><span class="lim">limit 5 h</span></li>
+        <li><div class="row"><b>Kmetija Kumer</b><span class="k">25 km</span></div><span class="t">okrepčevalnica</span></li>
+        <li class="water"><div class="row"><b>Zadnji travniki</b><span class="k">31,5 km</span></div><span class="t">voda</span></li>
+        <li><div class="row"><b>Dom na Grohatu</b><span class="k">45 km</span></div><span class="lim">limit 11 h</span> <span class="t">hrana · tranzicija · vreča</span></li>
+        <li><div class="row"><b>Bela peč</b><span class="k">54 km</span></div><span class="t">okrepčevalnica</span></li>
+        <li><div class="row"><b>Dom na Smrekovcu</b><span class="k">62 km</span></div><span class="lim">limit 18 h</span></li>
+        <li class="water"><div class="row"><b>Sleme</b><span class="k">74 km</span></div><span class="t">voda</span></li>
+        <li><div class="row"><b>Križan</b><span class="k">77 km</span></div><span class="lim">limit 21 h</span></li>
+        <li><div class="row"><b>Uršlja gora</b><span class="k">79,5 km</span></div><span class="t">okrepčevalnica</span></li>
+        <li><div class="row"><b>Mrdavs</b><span class="k">87,5 km</span></div><span class="t">okrepčevalnica</span></li>
+        <li class="end"><div class="row"><b>Cilj · Črna na Koroškem</b><span class="k">94,5 km</span></div><span class="lim">limit 28 h</span></li>
+      </ol>
+      <div class="reveal">
+        <div class="peaks">
+          <div class="peak"><b>Peca</b><span>2126 m</span></div>
+          <div class="peak"><b>Olševa</b><span>greben</span></div>
+          <div class="peak"><b>Raduha</b><span>2000+ m</span></div>
+          <div class="peak"><b>Smrekovec</b><span>okrepčevalnica</span></div>
+          <div class="peak"><b>Uršlja gora</b><span>1699 m</span></div>
+        </div>
+        <div class="note">Trasa je označena s trakovi, oznakami in zastavicami. Če več kot 200 m ne vidiš oznake, se vrni do zadnje.</div>
+        <div class="dl">
+          <a href="https://k24trail.si/wp-content/uploads/2024/02/gpx-100k.gpx">⬇ GPX 100 km</a>
+          <a href="https://k24trail.si/wp-content/uploads/2024/02/Morning_Run.gpx">⬇ GPX 50 km</a>
+          <a href="https://k24trail.si/wp-content/uploads/2024/02/K24_24km.gpx">⬇ GPX 24 km</a>
+          <a href="https://k24trail.si/wp-content/uploads/2025/09/Morning_Trail_Run.gpx">⬇ GPX 10 km</a>
+          <a href="https://www.strava.com/activities/2606404747">Strava 100 km</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GEAR -->
+<section id="oprema" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Oprema</p>
+    <h2>Tvoj kontrolni seznam</h2>
+    <p class="lead">Odkljukaj, kar si že pripravil. Seznam si zapomni brskalnik. Opremo lahko preverijo na prevzemu, startu ali na progi. Za vsak manjkajoč kos dobiš 1 uro pribitka.</p>
+    <div class="gear" id="gear"></div>
+    <div class="progress"><div class="bar"><i id="gbar"></i></div><b id="gcount">0/12</b></div>
+    <div class="note">Čelna svetilka je obvezna za počasnejše tekače. Ob slabem vremenu lahko organizator obvezno opremo dopolni najkasneje dan pred tekmo. Točen seznam po razdaljah je v razpisu posamezne proge.</div>
+  </div>
+</section>
+
+<!-- INFO -->
+<section id="info">
+  <div class="wrap">
+    <p class="eyebrow">Praktične informacije</p>
+    <h2>Vse na enem mestu</h2>
+    <div class="grid3">
+      <div class="card reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></div>
+        <h3>Prihod</h3>
+        <p>Črna na Koroškem leži ob robu Kamniško-Savinjskih Alp, na koncu Mežiške doline.</p>
+        <ul><li>~30 min od avstrijske avtoceste A2 (izhod Griffen)</li><li>Letališča: Ljubljana (Brnik), Celovec, Gradec</li><li>Start in cilj: Kulturni dom Črna</li></ul>
+        <div class="dl"><a href="https://www.google.com/maps/search/?api=1&query=Kulturni+dom+Črna+na+Koroškem">Odpri v Google Maps</a></div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21V8l9-5 9 5v13"/><path d="M9 21v-6h6v6"/></svg></div>
+        <h3>Nastanitve</h3>
+        <p>Več kot 25 ponudnikov v Črni in okolici, od hostlov do turističnih kmetij.</p>
+        <ul><li>Hotel Črna · Kavalir · Plaznik (Črna)</li><li>Andrejev dom na Slemenu</li><li>Eko hotel Koroš, Mikl (Jamnica)</li><li>Hotel Delalut, Punkl (Ravne)</li></ul>
+        <div class="dl"><a href="https://k24trail.si/informacije/nastanitve/">Celoten seznam →</a></div>
+      </div>
+      <div class="card reveal">
+        <div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5L7 22l5-3 5 3-1.5-9.5"/></svg></div>
+        <h3>Nagrade</h3>
+        <p>Pokali in praktične nagrade za najboljše tri moške in ženske v absolutni razvrstitvi.</p>
+        <ul><li>Starostne kategorije: do 35, 36–50, 51+</li><li>Medalje za top 3 v vsaki kategoriji</li><li>Finisher medalja za vse v cilju</li></ul>
+      </div>
+    </div>
+
+    <h3 class="cond" style="font-size:1.8rem;margin-top:56px">V štartnini je vključeno</h3>
+    <div class="incl">
+      <div>Okrepčevalnice na ~10–12 km</div>
+      <div>Štartni paket</div>
+      <div>Personalizirana štartna številka</div>
+      <div>Bon za topel obrok v cilju</div>
+      <div>Finisher medalja</div>
+      <div>Merjenje časa in live tracking</div>
+      <div>Zdravniška in reševalna služba</div>
+      <div>Prevoz od točke odstopa do cilja</div>
+      <div>Tuši po teku</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="alt">
+  <div class="wrap">
+    <p class="eyebrow">Pogosta vprašanja</p>
+    <h2>Imaš vprašanje?</h2>
+    <div class="faq">
+      <details><summary>Kako se prijavim in plačam?</summary><p>Izpolni prijavo na spletni strani in nakaži štartnino na TRR društva (Delavska hranilnica, IBAN SI56 6100 0002 0687 925, SWIFT HDELSI22). Prijava je potrjena, ko je plačilo prejeto. Mesta se zapolnjujejo po vrstnem redu plačil.</p></details>
+      <details><summary>Koliko moram biti star?</summary><p>100 km: najmanj 18 let. 50 km: 16 let (mlajši s podpisom staršev ali skrbnikov). 10 km: najmanj 12 let. Mladoletni potrebujejo podpis zakonitega zastopnika.</p></details>
+      <details><summary>Ali lahko zamenjam progo ali prenesem prijavo?</summary><p>Menjava kategorije je možna do 31. 7. 2027. Razlike v štartnini ne vračamo. Za menjavo proge ali tekača se zaračuna doplačilo 10 €.</p></details>
+      <details><summary>Kaj, če zaradi bolezni ne morem teči?</summary><p>Ob zdravstvenih razlogih (sporočeno po e-pošti) vrnemo 50 % štartnine do 31. 5. 2027. Od 1. 6. 2027 štartnine ne vračamo.</p></details>
+      <details><summary>Imam UTMB indeks. Imam popust?</summary><p>Da, na 100 km in 50 km. Ženske: indeks nad 600 = 50 % popusta, nad 700 = brezplačno. Moški: nad 700 = 50 % popusta, nad 800 = brezplačno. Indeks pošlji na k24trail@gmail.com in prejel boš kodo.</p></details>
+      <details><summary>Kaj, če odstopim med tekmo?</summary><p>Odstopi na kontrolni točki in obvesti organizatorja na kontakt, ki je na štartni številki. Poskrbimo za prevoz do cilja.</p></details>
+      <details><summary>Ali so palice dovoljene? Kaj pa spremljevalci?</summary><p>Treking palice so na seznamu opreme. Spremljevalci, ki tečejo s tabo (pacerji), niso dovoljeni.</p></details>
+      <details><summary>Kako vložim pritožbo?</summary><p>Pisno, v 30 minutah po prihodu v cilj, s kavcijo 50 €. O pritožbi odloča žirija.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="kontakt">
+  <div class="wrap">
+    <p class="eyebrow">Ekipa in kontakt</p>
+    <h2>Za dirko stojimo mi</h2>
+    <p class="lead">Športno društvo K24, Center 117, 2393 Črna na Koroškem · <a href="mailto:k24trail@gmail.com" style="color:var(--accent2)">k24trail@gmail.com</a></p>
+    <div class="team">
+      <div class="person reveal"><img src="https://k24trail.si/wp-content/uploads/2024/03/pusnik-1.jpg" alt="Klemen Pušnik" loading="lazy"><div><b>Klemen Pušnik</b><span>Vodja tekmovanja</span><a href="tel:+38641607206">+386 41 607 206</a></div></div>
+      <div class="person reveal"><img src="https://k24trail.si/wp-content/uploads/2024/03/tusek-1.jpg" alt="Bogdan Tušek" loading="lazy"><div><b>Bogdan Tušek</b><span>Vodja dogodka</span><a href="tel:+38640507207">+386 40 507 207</a></div></div>
+    </div>
+
+    <h3 class="cond" style="font-size:1.8rem;margin-top:56px">Partnerji</h3>
+    <div class="sponsors" id="sponsors"></div>
+  </div>
+</section>
+
+<section class="final">
+  <div class="wrap">
+    <h2>Se vidimo na štartu?</h2>
+    <p class="lead">Mesta so omejena: 200 na 100 km, 300 na 50 km, 300 na 24 km in 200 na 10 km.</p>
+    <a class="btn btn-primary" href="https://k24trail.si/skripte/prijave/">Prijavi se zdaj →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><h4>K24 Ultra Trail</h4><p>Največji koroški športno-turistični dogodek. 6.–8. avgust 2027, Črna na Koroškem.</p></div>
+      <div><h4>Povezave</h4><a href="https://k24trail.si/skripte/rezultati/">Rezultati</a><a href="https://k24trail.si/kategorije_pasic/galerija-sl/">Galerija</a><a href="https://k24trail.si/kat/novice/">Novice</a><a href="https://k24trail.si/en/home/">English</a></div>
+      <div><h4>Sledi nam</h4><a href="https://www.facebook.com/K24ultratrail">Facebook</a><a href="https://www.instagram.com/k24ultra_trail/">Instagram</a><a href="https://youtu.be/bT552B_tsGM">YouTube</a></div>
+    </div>
+    <div class="bottom"><span>© Športno društvo K24</span><a href="#top">Na vrh ↑</a></div>
+  </div>
+</footer>
+
+<a class="btn btn-primary sticky-cta" href="https://k24trail.si/skripte/prijave/">Prijavi se zdaj →</a>
+
+<script>
+const RACES=[
+  {id:100,name:"K24 trail",tag:"Ultra · nočni start",color:"var(--c100)",lvl:["ultra"],start:"Pet 22:00",gain:"+5420 m",limit:"28 h",aid:"8",max:200,fees:[100,120,140],
+   desc:"Peca, Olševa, Raduha, Smrekovec in Uršlja gora. Dva dvatisočaka in tek skozi rudnik.",prof:[0,60,30,55,45,80,50,40,65,35,58,20,0],url:"https://k24trail.si/proge/k24-trail-100km/"},
+  {id:50,name:"Gorski maraton",tag:"Gorski maraton",color:"var(--c50)",lvl:["tekac","ultra"],start:"Sob 07:00",gain:"+2550 m",limit:"14 h",aid:"4",max:300,fees:[70,80,90],
+   desc:"Pudgarsko, Smrekovec, Križan in Uršlja gora. Pri Krnesu se priključi trasi 100 km.",prof:[0,30,55,40,30,45,60,25,0],url:"https://k24trail.si/proge/k24-trail-50km/"},
+  {id:24,name:"K24 trail 24",tag:"Za začetnike in hitre",color:"var(--c24)",lvl:["zacetnik","tekac"],start:"Sob 15:00",gain:"+990 m",limit:"6 h",aid:"2",max:300,fees:[40,50,60],
+   desc:"6 km skozi rudnik Podzemlje Pece, Ninotova koča, Pikovo in razgledni greben.",prof:[0,10,15,45,35,50,25,0],url:"https://k24trail.si/proge/k24-trail-24km/"},
+  {id:10,name:"Friday shorty",tag:"Petkov večer",color:"var(--c10)",lvl:["zacetnik","tekac"],start:"Pet 17:00",gain:"+501 m",limit:"3 h",aid:"1",max:200,fees:[30,35,40],
+   desc:"Kratka in strma: Pikovo, Koča na Pikovem, greben in spust na Pristavo.",prof:[0,15,40,50,35,10,0],url:"https://k24trail.si/proge/k24-trail-10km/"}
+];
+// current fee tier
+const now=new Date();
+const tier = now < new Date("2027-01-01") ? 0 : now < new Date("2027-06-01") ? 1 : 2;
+const tierName=["zgodnja","redna","pozna"][tier];
+
+function profile(p,c){
+  const w=300,h=56,step=w/(p.length-1);
+  const pts=p.map((v,i)=>`${(i*step).toFixed(1)},${(h-4-v*0.6).toFixed(1)}`);
+  return `<svg class="prof" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,${h} ${pts.join(" ")} ${w},${h}" fill="${c}" opacity=".18"/>
+    <polyline points="${pts.join(" ")}" fill="none" stroke="${c}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
+}
+document.getElementById("races").innerHTML=RACES.map(r=>`
+  <article class="race reveal" style="--c:${r.color}" data-lvl="${r.lvl.join(" ")}">
+    <div class="top"><div class="km">${r.id}<small>km</small></div><div class="name">${r.name}</div><span class="tag">${r.tag}</span></div>
+    ${profile(r.prof,r.color)}
+    <dl><div><dt>Start</dt><dd>${r.start}</dd></div><div><dt>Vzpon</dt><dd>${r.gain}</dd></div>
+        <div><dt>Limit</dt><dd>${r.limit}</dd></div><div><dt>Okrepčevalnice</dt><dd>${r.aid}</dd></div></dl>
+    <p class="desc">${r.desc}</p>
+    <div class="foot"><div class="price"><small>${tierName} cena</small><b>${r.fees[tier]} €</b></div>
+      <a class="go" href="https://k24trail.si/skripte/prijave/">Prijava</a></div>
+    <a class="more" href="${r.url}">Podrobnosti proge →</a>
+  </article>`).join("");
+
+document.getElementById("fees").innerHTML=RACES.map(r=>`<tr><td><span class="dot" style="background:${r.color}"></span><b>${r.id} km</b> · max ${r.max}</td>${r.fees.map((f,i)=>`<td class="${i===tier?'now':''}">${f} €</td>`).join("")}</tr>`).join("");
+
+const promoText=["Zgodnja prijava do 31. 12. 2026","Redna prijava do 31. 5. 2027","Zadnje prijave do 31. 7. 2027"][tier];
+document.getElementById("promo-text").textContent=promoText;
+if(tier>0) document.querySelector("#promo p").innerHTML=`🔥 <em>${promoText}</em> — mesta so omejena.`;
+
+// filter
+document.querySelectorAll(".chip").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",x===b));
+  const l=b.dataset.lvl;
+  document.querySelectorAll(".race").forEach(r=>r.classList.toggle("dim",l!=="all"&&!r.dataset.lvl.includes(l)));
+});
+
+// countdown to 100 km start (CEST)
+const target=new Date("2027-08-06T22:00:00+02:00");
+function tick(){
+  let d=Math.max(0,target-new Date())/1000;
+  const pad=n=>String(Math.floor(n)).padStart(2,"0");
+  document.getElementById("cd-d").textContent=Math.floor(d/86400);
+  document.getElementById("cd-h").textContent=pad(d%86400/3600);
+  document.getElementById("cd-m").textContent=pad(d%3600/60);
+  document.getElementById("cd-s").textContent=pad(d%60);
+}
+tick();setInterval(tick,1000);
+
+// gear checklist
+const GEAR=[["Štartna številka","vedno vidna spredaj"],["Posoda za vodo","soft flask ali bidon"],["Astro folija",""],["Prva pomoč","povoj, gaza, obliž"],["Vetrovka",""],["Piščalka",""],["Mobilni telefon","napolnjen"],["Čelna svetilka","obvezna za počasne tekače"],["Trail copati",""],["Zaščita pred soncem",""],["Energijska hrana",""],["Treking palice","priporočeno"]];
+let saved=[];try{saved=JSON.parse(localStorage.getItem("k24gear")||"[]")}catch(e){}
+const g=document.getElementById("gear");
+g.innerHTML=GEAR.map((x,i)=>`<label><input type="checkbox" data-i="${i}" ${saved.includes(i)?"checked":""}><span>${x[0]}${x[1]?`<small>${x[1]}</small>`:""}</span></label>`).join("");
+function upd(){
+  const on=[...g.querySelectorAll("input:checked")].map(x=>+x.dataset.i);
+  document.getElementById("gbar").style.width=(on.length/GEAR.length*100)+"%";
+  document.getElementById("gcount").textContent=on.length===GEAR.length?"Pripravljen! 🎉":`${on.length}/${GEAR.length}`;
+  try{localStorage.setItem("k24gear",JSON.stringify(on))}catch(e){}
+}
+g.addEventListener("change",upd);upd();
+
+// sponsors
+const SP=[["Občina Črna","https://www.crna.si"],["Visit Črna","https://visit-crna.si"],["Podzemlje Pece","https://www.podzemljepece.com"],["Red Bull","https://www.redbull.com/si-sl"],["Coca-Cola","https://www.coca-cola.com/si/sl"],["LEKI","https://www.leki.com/si"],["Hoka · Logos-trend","https://logos-trend.si"],["Radenska","https://www.radenska.si"],["Cablex","https://www.cablex-group.com"],["Merit","https://merit.si"],["Steyer","https://steyer.si"],["Sepifizio","https://sepifizio.si"],["Medikem","https://medikem.si"],["La Prima Fit","https://laprimafit.com"],["Gecko Motion","https://geckomotion.si"],["Ekstera","https://ekstera.si"],["Perger","https://perger1757.si"],["Ledo","https://ledo.si"],["Komunala Mežica","https://komunala-mezica.si"],["Fizian","https://fizian.si"],["Večer","https://www.vecer.com"],["ACR","https://acr.si"],["Favn","https://favn.si"],["SI-Team","https://www.si-team.net"]];
+document.getElementById("sponsors").innerHTML=SP.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener">${s[0]}</a>`).join("");
+
+// nav
+const hdr=document.querySelector("header"),links=document.getElementById("links"),burger=document.getElementById("burger");
+addEventListener("scroll",()=>hdr.classList.toggle("solid",scrollY>40),{passive:true});
+burger.onclick=()=>{const o=links.classList.toggle("open");burger.setAttribute("aria-expanded",o)};
+links.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>links.classList.remove("open")));
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
