@@ -1,0 +1,145 @@
+// Podatkovni model LeadPilot AI.
+// Vsi podatki podjetja so vezani na businessId -> en uporabnik nikoli ne vidi podatkov drugega.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+model User {
+  id           String        @id @default(cuid())
+  email        String        @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime      @default(now())
+  sessions     Session[]
+  business     Business?
+  activities   ActivityLog[]
+}
+
+model Session {
+  id        String   @id @default(cuid())
+  tokenHash String   @unique // SHA-256 hash žetona – sam žeton je samo v piškotku
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+}
+
+model LoginAttempt {
+  id        String   @id @default(cuid())
+  email     String
+  createdAt DateTime @default(now())
+
+  @@index([email, createdAt])
+}
+
+model Business {
+  id           String   @id @default(cuid())
+  ownerId      String   @unique
+  owner        User     @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  name         String
+  industry     String   @default("other")
+  description  String   @default("")
+  email        String   @default("")
+  phone        String   @default("")
+  address      String   @default("")
+  website      String   @default("")
+  openingHours String   @default("")
+  tone         String   @default("prijazen in profesionalen")
+  signature    String   @default("")
+  extraInfo    String   @default("") // pogoji, plačilo, posebna pravila za AI
+  language     String   @default("sl")
+  country      String   @default("SI")
+  currency     String   @default("EUR")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  services   Service[]
+  inquiries  Inquiry[]
+  activities ActivityLog[]
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  businessId  String
+  business    Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  name        String
+  description String   @default("")
+  price       Decimal? @db.Decimal(10, 2)
+  priceUnit   String   @default("kos") // npr. kos, uro, m2, noč
+  priceNote   String   @default("")   // npr. "od", "po dogovoru"
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([businessId])
+}
+
+enum InquiryStatus {
+  NEW
+  DRAFT
+  APPROVED
+  ARCHIVED
+}
+
+model Inquiry {
+  id            String        @id @default(cuid())
+  businessId    String
+  business      Business      @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  customerName  String
+  customerEmail String        @default("")
+  customerPhone String        @default("")
+  channel       String        @default("email") // email, telefon, obrazec, socialna omrežja ...
+  subject       String        @default("")
+  message       String
+  status        InquiryStatus @default(NEW)
+
+  // Rezultat AI analize
+  analysis      Json?
+  category      String?
+  urgency       String? // low, medium, high
+  sentiment     String? // positive, neutral, negative
+  summary       String?
+  estimatedValue Decimal?     @db.Decimal(10, 2)
+  aiModel       String?
+  analyzedAt    DateTime?
+
+  // Odgovor
+  replyLanguage String        @default("sl")
+  replySubject  String        @default("")
+  replyBody     String        @default("")
+  approvedAt    DateTime?
+  approvedBy    String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activities ActivityLog[]
+
+  @@index([businessId, status])
+  @@index([businessId, createdAt])
+}
+
+model ActivityLog {
+  id         String   @id @default(cuid())
+  businessId String
+  business   Business @relation(fields: [businessId], references: [id], onDelete: Cascade)
+  inquiryId  String?
+  inquiry    Inquiry? @relation(fields: [inquiryId], references: [id], onDelete: Cascade)
+  userId     String?
+  user       User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  action     String // created, analyzed, edited, approved, archived, reopened
+  details    String   @default("")
+  createdAt  DateTime @default(now())
+
+  @@index([businessId, createdAt])
+  @@index([inquiryId])
+}
