@@ -94,6 +94,48 @@ async function step(name, fn) {
   });
   if (only === "settings") return finish();
 
+  // ---------- 5. CENIK ----------
+  const services = [
+    ["Mali servis", "Menjava olja, oljnega in zračnega filtra, pregled vozila.", "129", "kos", "od"],
+    ["Menjava zavornih ploščic", "Sprednje ali zadnje zavorne ploščice, vključno z delom.", "89,90", "os", ""],
+    ["Menjava pnevmatik", "Montaža, centriranje in hramba.", "40", "komplet", ""],
+    ["Diagnostika vozila", "Računalniška diagnostika napak.", "35", "kos", ""],
+  ];
+  await step("dodajanje storitev v cenik", async () => {
+    await page.goto(`${BASE}/services`);
+    for (const [name, desc, price, unit, note] of services) {
+      await page.fill("#new-name", name);
+      await page.fill("#new-description", desc);
+      await page.fill("#new-price", price);
+      await page.fill("#new-priceUnit", unit);
+      await page.fill("#new-priceNote", note);
+      await page.click("text=Dodaj storitev >> nth=-1");
+      await page.getByTestId("service-row").filter({ hasText: name }).waitFor();
+    }
+    assert.equal(await page.getByTestId("service-row").count(), 4);
+    await page.getByText("89,90").waitFor();
+  });
+  await step("neveljavna cena je zavrnjena", async () => {
+    await page.fill("#new-name", "Test");
+    await page.fill("#new-price", "abc");
+    await page.click("text=Dodaj storitev >> nth=-1");
+    await page.getByText("Neveljavna cena.").waitFor();
+    await page.fill("#new-name", "");
+    await page.fill("#new-price", "");
+  });
+  await step("urejanje in brisanje storitve", async () => {
+    const row = page.getByTestId("service-row").filter({ hasText: "Diagnostika vozila" });
+    await row.locator("summary").click();
+    await row.locator("input[name=price]").fill("39");
+    await row.getByRole("button", { name: "Shrani" }).click();
+    await page.getByText("Storitev posodobljena.").waitFor();
+    await page.getByText("39,00").first().waitFor();
+    page.once("dialog", (d) => d.accept());
+    await row.getByRole("button", { name: "Izbriši" }).click();
+    await page.waitForFunction(() => document.querySelectorAll("[data-testid=service-row]").length === 3);
+  });
+  if (only === "services") return finish();
+
   // NADALJNJI KORAKI_PLACEHOLDER
 
   return finish();
