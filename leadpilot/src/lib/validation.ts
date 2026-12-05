@@ -77,3 +77,12 @@ export const replySchema = z.object({
 });
 
 export const firstError = (error: z.ZodError) => error.issues[0]?.message ?? "Preverite vnesene podatke.";
+
+/** Pretvori FormData v objekt in poenoti prelome vrstic (brskalniki pošljejo \r\n). */
+export function formToObject(formData: FormData) {
+  const out: Record<string, string> = {};
+  for (const [key, value] of formData.entries()) {
+    if (typeof value === "string") out[key] = value.replace(/\r\n?/g, "\n");
+  }
+  return out;
+}

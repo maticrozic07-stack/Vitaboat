@@ -8,15 +8,22 @@ const email = `test+${Date.now()}@leadpilot.test`;
 const password = "VarnoGeslo123!";
 const only = process.argv[2]; // npr. "auth"
 
+let currentPage;
 async function step(name, fn) {
   process.stdout.write(`• ${name} … `);
-  await fn();
+  try {
+    await fn();
+  } catch (e) {
+    if (currentPage) await currentPage.screenshot({ path: "tests/napaka.png", fullPage: true }).catch(() => {});
+    throw e;
+  }
   console.log("OK");
 }
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage();
+  currentPage = page;
   page.on("pageerror", (e) => console.error("\n[napaka v brskalniku]", e.message));
 
   // ---------- 3. PRIJAVA ----------
@@ -179,6 +186,71 @@ async function step(name, fn) {
     await ctx.close();
   });
   if (only === "inquiries") return finish();
+
+  // ---------- 7. AI ANALIZA ----------
+  await step("AI analiza pripravi analizo in osnutek odgovora", async () => {
+    await page.goto(inquiryUrl);
+    await page.getByRole("button", { name: /Analiziraj z AI/ }).click();
+    await page.getByTestId("analysis").waitFor({ timeout: 120000 });
+    await page.getByTestId("analysis").getByText("Mali servis").first().waitFor();
+    await page.getByTestId("analysis").getByText("Menjava zavornih ploščic").first().waitFor();
+    const body = await page.inputValue("#replyBody");
+    assert.match(body, /Marko Kovač/);
+    assert.match(body, /Ana Novak/); // podpis podjetja
+    await page.getByText("Čaka na potrditev").first().waitFor();
+  });
+  await step("nov vnos z gumbom 'Shrani in analiziraj' (nujno, negativno)", async () => {
+    await page.goto(`${BASE}/inquiries/new`);
+    await page.fill("#customerName", "Petra Zupan");
+    await page.fill("#customerEmail", "petra@example.com");
+    await page.fill("#message", "Nujno! Avto ne vžge, sem zelo nezadovoljna, ker ste ga ravnokar servisirali. Rabim diagnostiko danes.");
+    await page.click("text=Shrani in analiziraj z AI");
+    await page.getByTestId("analysis").waitFor({ timeout: 120000 });
+    await page.getByTestId("analysis").getByText("Nujnost: Visoka").waitFor();
+    await page.getByTestId("analysis").getByText("Negativno").waitFor();
+  });
+  if (only === "ai") return finish();
+
+  // ---------- 8. UREJANJE IN POTRDITEV ----------
+  await step("potrditev brez označitve pregleda je zavrnjena", async () => {
+    await page.goto(inquiryUrl);
+    await page.getByRole("button", { name: /Potrdi odgovor/ }).click();
+    await page.getByText("Pred potrditvijo označite, da ste odgovor pregledali.").waitFor();
+  });
+  await step("urejanje in shranjevanje osnutka", async () => {
+    const body = await page.inputValue("#replyBody");
+    await page.fill("#replyBody", body.replace(/\n\n/, "\n\nProst termin imamo v sredo ob 8:00.\n\n"));
+    await page.getByRole("button", { name: "Shrani spremembe" }).click();
+    await page.getByText("Osnutek shranjen.").waitFor();
+    await page.reload();
+    assert.match(await page.inputValue("#replyBody"), /sredo ob 8:00/);
+  });
+  await step("človeška potrditev odgovora", async () => {
+    await page.check("input[name=reviewed]");
+    await page.getByRole("button", { name: /Potrdi odgovor/ }).click();
+    await page.getByTestId("approved-box").waitFor();
+    const href = await page.getByRole("link", { name: /Odpri v e-pošti/ }).getAttribute("href");
+    assert.match(href, /^mailto:marko%40example\.com\?subject=/);
+    await page.getByText("Odgovor potrjen", { exact: true }).waitFor(); // zgodovina
+  });
+  await step("sprememba potrjenega odgovora zahteva ponovno potrditev", async () => {
+    await page.fill("#replyBody", (await page.inputValue("#replyBody")) + "\nP.S.");
+    assert.equal(await page.getByTestId("approved-box").count(), 0);
+    await page.getByRole("button", { name: "Shrani spremembe" }).click();
+    await page.getByText("Osnutek shranjen.").waitFor();
+    await page.getByText("Čaka na potrditev").first().waitFor();
+    await page.check("input[name=reviewed]");
+    await page.getByRole("button", { name: /Potrdi odgovor/ }).click();
+    await page.getByTestId("approved-box").waitFor();
+  });
+  await step("arhiviranje in ponovno odpiranje", async () => {
+    await page.getByRole("button", { name: "Arhiviraj" }).click();
+    await page.getByRole("button", { name: "Ponovno odpri" }).waitFor();
+    await page.getByRole("button", { name: "Ponovno odpri" }).click();
+    await page.getByRole("button", { name: "Arhiviraj" }).waitFor();
+    await page.getByText("Potrjeno").first().waitFor();
+  });
+  if (only === "approve") return finish();
 
   // NADALJNJI KORAKI_PLACEHOLDER
 

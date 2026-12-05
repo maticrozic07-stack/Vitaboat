@@ -16,6 +16,9 @@ const norm = (s: string) =>
     .normalize("NFD")
     .replace(/[̀-ͯ]/g, "");
 
+// Splošne besede, ki same po sebi ne pomenijo ujemanja storitve.
+const GENERIC = new Set(["menjava", "zamenjava", "storitev", "servis", "vozila", "vozilo", "paket", "cena", "osnovni"]);
+
 const STOP = new Set(["za", "in", "na", "v", "z", "s", "ali", "od", "do", "po", "kos", "the", "and"]);
 
 function words(s: string) {
@@ -44,10 +47,15 @@ export function demoAnalysis(input: AnalysisInput): AnalysisResult {
       ? "positive"
       : "neutral";
 
-  // Storitev se "ujema", če se vsaj ena (prvih 5 črk) beseda iz naziva pojavi v sporočilu.
-  const matched = services.filter((s) =>
-    words(s.name).some((w) => [...textWords].some((tw) => tw.startsWith(w.slice(0, 5)))),
-  );
+  // Storitev se "ujema", če se v sporočilu pojavi vsaj ena značilna beseda iz naziva
+  // (primerjamo prvih 5 črk, da ujamemo sklone: "zavorne" ~ "zavornih").
+  const matched = services.filter((s) => {
+    const all = words(s.name);
+    const specific = all.filter((w) => !GENERIC.has(w));
+    return (specific.length ? specific : all).some((w) =>
+      [...textWords].some((tw) => tw.startsWith(w.slice(0, 5))),
+    );
+  });
   const estimatedValue = matched.reduce((sum, s) => sum + (s.price ? Number(s.price) : 0), 0);
   const priceInfo = (s: AnalysisInput["services"][number]) =>
     s.price !== null ? `${s.priceNote ? `${s.priceNote} ` : ""}${s.price} ${business.currency} / ${s.priceUnit}` : "po dogovoru";

@@ -7,7 +7,7 @@ import { requireUser, type CurrentUser } from "@/lib/auth";
 import { logActivity } from "@/lib/activity";
 import { AiError, generateAnalysis } from "@/lib/ai";
 import { fail, success, type ActionState } from "@/lib/action-state";
-import { firstError, inquirySchema, replySchema } from "@/lib/validation";
+import { firstError, inquirySchema, replySchema, formToObject } from "@/lib/validation";
 import { t } from "@/i18n";
 
 /** Poišče povpraševanje IZKLJUČNO znotraj podjetja prijavljenega uporabnika. */
@@ -23,7 +23,7 @@ function revalidateInquiry(id: string) {
 
 export async function createInquiryAction(_: ActionState, formData: FormData): Promise<ActionState> {
   const user = await requireUser();
-  const parsed = inquirySchema.safeParse(Object.fromEntries(formData));
+  const parsed = inquirySchema.safeParse(formToObject(formData));
   if (!parsed.success) return fail(firstError(parsed.error));
   const inquiry = await db.inquiry.create({ data: { ...parsed.data, businessId: user.business.id } });
   await logActivity({ businessId: user.business.id, userId: user.id, inquiryId: inquiry.id, action: "created" });
@@ -123,7 +123,7 @@ export async function saveReplyAction(_: ActionState, formData: FormData): Promi
   const user = await requireUser();
   const inquiry = await findOwnInquiry(user, String(formData.get("id")));
   if (!inquiry) return fail(t.common.notFound);
-  const parsed = replySchema.safeParse(Object.fromEntries(formData));
+  const parsed = replySchema.safeParse(formToObject(formData));
   if (!parsed.success) return fail(firstError(parsed.error));
   const intent = formData.get("intent");
 

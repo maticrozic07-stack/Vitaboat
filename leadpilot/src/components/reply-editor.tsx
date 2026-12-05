@@ -23,8 +23,9 @@ export function ReplyEditor({ id, status, customerEmail, initial, approvedInfo, 
   const [copied, setCopied] = useState(false);
   const s = t.reply;
 
+  const nl = (v: string) => v.replace(/\r\n?/g, "\n");
   const dirty =
-    subject !== initial.replySubject || body !== initial.replyBody || language !== initial.replyLanguage;
+    subject !== initial.replySubject || nl(body) !== nl(initial.replyBody) || language !== initial.replyLanguage;
   // Kopiranje in odpiranje v e-pošti sta mogoča SAMO za potrjen in nespremenjen odgovor.
   const approved = status === "APPROVED" && !dirty;
   const mailto = `mailto:${encodeURIComponent(customerEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;

@@ -12,11 +12,11 @@ import {
   verifyPassword,
 } from "@/lib/auth";
 import { fail, type ActionState } from "@/lib/action-state";
-import { firstError, loginSchema, registerSchema } from "@/lib/validation";
+import { firstError, loginSchema, registerSchema, formToObject } from "@/lib/validation";
 import { t } from "@/i18n";
 
 export async function registerAction(_: ActionState, formData: FormData): Promise<ActionState> {
-  const parsed = registerSchema.safeParse(Object.fromEntries(formData));
+  const parsed = registerSchema.safeParse(formToObject(formData));
   if (!parsed.success) return fail(firstError(parsed.error));
   const { name, email, password, businessName, industry } = parsed.data;
 
@@ -36,7 +36,7 @@ export async function registerAction(_: ActionState, formData: FormData): Promis
 }
 
 export async function loginAction(_: ActionState, formData: FormData): Promise<ActionState> {
-  const parsed = loginSchema.safeParse(Object.fromEntries(formData));
+  const parsed = loginSchema.safeParse(formToObject(formData));
   if (!parsed.success) return fail(t.auth.invalidCredentials);
   const { email, password } = parsed.data;
 
