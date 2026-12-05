@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
-import { buttonClass } from "@/components/action-form";
+import { buttonClass } from "@/components/ui";
 import { t } from "@/i18n";
 
 export default async function Home() {

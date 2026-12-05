@@ -136,6 +136,50 @@ async function step(name, fn) {
   });
   if (only === "services") return finish();
 
+  // ---------- 6. POVPRAŠEVANJA ----------
+  let inquiryUrl;
+  await step("vnos novega povpraševanja (brez AI)", async () => {
+    await page.goto(`${BASE}/inquiries/new`);
+    await page.fill("#customerName", "Marko Kovač");
+    await page.fill("#customerEmail", "marko@example.com");
+    await page.fill("#subject", "Servis in zavore");
+    await page.fill("#message", "Pozdravljeni, potreboval bi mali servis za Golf 7 in menjavo zavornih ploščic. Kdaj imate prost termin?");
+    await page.click("text=Shrani povpraševanje");
+    await page.waitForURL(/\/inquiries\/c[a-z0-9]+$/);
+    inquiryUrl = page.url();
+    await page.getByTestId("customer-message").getByText("Golf 7").waitFor();
+    await page.getByText("Povpraševanje še ni analizirano.").waitFor();
+  });
+  await step("povpraševanje je v evidenci, iskanje in filter delujeta", async () => {
+    await page.goto(`${BASE}/inquiries`);
+    await page.getByTestId("inquiry-row").filter({ hasText: "Marko Kovač" }).waitFor();
+    await page.goto(`${BASE}/inquiries?q=golf`);
+    assert.equal(await page.getByTestId("inquiry-row").count(), 1);
+    await page.goto(`${BASE}/inquiries?q=neobstaja`);
+    await page.getByText("Ni povpraševanj za izbrani filter.").waitFor();
+    await page.goto(`${BASE}/inquiries?status=APPROVED`);
+    assert.equal(await page.getByTestId("inquiry-row").count(), 0);
+  });
+  await step("drug uporabnik NE vidi tujega povpraševanja", async () => {
+    const ctx = await browser.newContext();
+    const p2 = await ctx.newPage();
+    await p2.goto(`${BASE}/register`);
+    await p2.fill("#name", "Tretja Oseba");
+    await p2.fill("#email", `tujec+${Date.now()}@leadpilot.test`);
+    await p2.fill("#password", password);
+    await p2.fill("#businessName", "Čistilni servis Blesk");
+    await p2.selectOption("#industry", "cleaning");
+    await p2.check("input[name=consent]");
+    await p2.click("button[type=submit]");
+    await p2.waitForURL("**/dashboard");
+    const res = await p2.goto(inquiryUrl);
+    assert.equal(res.status(), 404);
+    await p2.goto(`${BASE}/inquiries`);
+    assert.equal(await p2.getByTestId("inquiry-row").count(), 0);
+    await ctx.close();
+  });
+  if (only === "inquiries") return finish();
+
   // NADALJNJI KORAKI_PLACEHOLDER
 
   return finish();
