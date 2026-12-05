@@ -71,6 +71,29 @@ async function step(name, fn) {
   });
   if (only === "auth") return finish();
 
+  // ---------- 4. PODATKI PODJETJA ----------
+  await step("shranjevanje podatkov podjetja", async () => {
+    await page.goto(`${BASE}/settings`);
+    await page.fill("#description", "Družinski avtoservis v Ljubljani z 20 leti izkušenj. Servis vseh znamk.");
+    await page.fill("#phone", "01 234 56 78");
+    await page.fill("#address", "Celovška cesta 100, 1000 Ljubljana");
+    await page.fill("#openingHours", "pon–pet 7:00–17:00, sob 8:00–12:00");
+    await page.fill("#signature", "Lep pozdrav,\nAna Novak\nAvtoservis Novak");
+    await page.fill("#extraInfo", "Termine potrdimo v 24 urah. Nadomestno vozilo 25 EUR/dan.");
+    await page.click("text=Shrani podatke");
+    await page.getByText("Podatki podjetja shranjeni.").waitFor();
+    await page.reload();
+    assert.equal(await page.inputValue("#phone"), "01 234 56 78");
+  });
+  await step("neveljavna e-pošta podjetja je zavrnjena", async () => {
+    await page.fill("#email", "ni-email");
+    await page.evaluate(() => document.querySelector("#email").setAttribute("type", "text"));
+    await page.click("text=Shrani podatke");
+    await page.getByText("Neveljaven e-naslov.").waitFor();
+    await page.reload();
+  });
+  if (only === "settings") return finish();
+
   // NADALJNJI KORAKI_PLACEHOLDER
 
   return finish();
