@@ -249,10 +249,49 @@ async function step(name, fn) {
     await page.getByRole("button", { name: "Ponovno odpri" }).click();
     await page.getByRole("button", { name: "Arhiviraj" }).waitFor();
     await page.getByText("Potrjeno").first().waitFor();
+    await page.screenshot({ path: "tests/povprasevanje.png", fullPage: true });
   });
   if (only === "approve") return finish();
 
-  // NADALJNJI KORAKI_PLACEHOLDER
+  // ---------- 9. NADZORNA PLOŠČA ----------
+  await step("nadzorna plošča prikaže pravilne številke", async () => {
+    await page.goto(`${BASE}/dashboard`);
+    const tiles = await page.getByTestId("stat").allInnerTexts();
+    const get = (label) => tiles.find((x) => x.startsWith(label));
+    assert.match(get("Vsa povpraševanja"), /\n2$/);
+    assert.match(get("Čaka na potrditev"), /\n1$/); // Petra
+    assert.match(get("Potrjeno (30 dni)"), /\n1$/); // Marko
+    assert.match(get("Ocenjena vrednost odprtih"), /€/);
+    assert.equal(await page.getByTestId("recent-row").count(), 2);
+    await page.screenshot({ path: "tests/dashboard.png", fullPage: true });
+  });
+
+  // ---------- 10. VARNOST ----------
+  await step("zaklep po 5 neuspelih prijavah", async () => {
+    const ctx = await browser.newContext();
+    const p3 = await ctx.newPage();
+    const victim = `zaklep+${Date.now()}@leadpilot.test`;
+    for (let i = 0; i < 5; i++) {
+      await p3.goto(`${BASE}/login`);
+      await p3.fill("#email", victim);
+      await p3.fill("#password", "napacno-geslo-" + i);
+      await p3.click("button[type=submit]");
+      await p3.getByText("Napačna e-pošta ali geslo.").waitFor();
+    }
+    await p3.goto(`${BASE}/login`);
+    await p3.fill("#email", victim);
+    await p3.fill("#password", "karkoli-123456");
+    await p3.click("button[type=submit]");
+    await p3.getByText("Preveč neuspelih poskusov").waitFor();
+    await ctx.close();
+  });
+  await step("varnostne HTTP glave so nastavljene", async () => {
+    const res = await page.goto(`${BASE}/login`);
+    const h = res.headers();
+    assert.match(h["content-security-policy"], /frame-ancestors 'none'/);
+    assert.equal(h["x-frame-options"], "DENY");
+    assert.equal(h["x-powered-by"], undefined);
+  });
 
   return finish();
 

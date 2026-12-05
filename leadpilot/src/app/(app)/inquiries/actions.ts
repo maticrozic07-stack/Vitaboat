@@ -40,6 +40,18 @@ export async function createInquiryAction(_: ActionState, formData: FormData): P
 async function runAnalysis(user: CurrentUser, inquiryId: string, instructions = ""): Promise<string | null> {
   const inquiry = await findOwnInquiry(user, inquiryId);
   if (!inquiry) return t.common.notFound;
+
+  // Zaščita proračuna: največ AI_DAILY_LIMIT analiz na podjetje v 24 urah.
+  const limit = Number(process.env.AI_DAILY_LIMIT || 200);
+  const used = await db.activityLog.count({
+    where: {
+      businessId: user.business.id,
+      action: "analyzed",
+      createdAt: { gte: new Date(Date.now() - 24 * 60 * 60 * 1000) },
+    },
+  });
+  if (used >= limit) return `Dosežena dnevna omejitev AI analiz (${limit}). Poskusite znova jutri.`;
+
   const services = await db.service.findMany({
     where: { businessId: user.business.id, active: true },
     orderBy: { name: "asc" },

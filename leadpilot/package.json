@@ -4,9 +4,13 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && prisma migrate deploy && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "prisma generate",
+    "db:migrate": "prisma migrate dev",
+    "test:e2e": "node tests/e2e.cjs",
+    "test:ai": "tsx --conditions=react-server tests/ai-mock.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.17.0",

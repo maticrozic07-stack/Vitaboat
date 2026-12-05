@@ -21,3 +21,8 @@ export function formatDuration(ms: number) {
   if (hours < 48) return `${hours.toFixed(1).replace(".", ",")} h`;
   return `${Math.round(hours / 24)} dni`;
 }
+
+/** Datum pred n dnevi. */
+export function daysAgo(days: number) {
+  return new Date(Date.now() - days * 24 * 60 * 60 * 1000);
+}

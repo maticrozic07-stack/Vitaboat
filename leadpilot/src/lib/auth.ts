@@ -28,6 +28,8 @@ export async function verifyPassword(password: string, hash: string | null | und
 export async function createSession(userId: string) {
   const token = randomBytes(32).toString("base64url");
   const expiresAt = new Date(Date.now() + SESSION_DAYS * 24 * 60 * 60 * 1000);
+  // Pospravimo potekle seje uporabnika.
+  await db.session.deleteMany({ where: { userId, expiresAt: { lt: new Date() } } });
   await db.session.create({ data: { tokenHash: sha256(token), userId, expiresAt } });
   const store = await cookies();
   store.set(SESSION_COOKIE, token, {

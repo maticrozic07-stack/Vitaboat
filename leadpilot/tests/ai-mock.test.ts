@@ -19,7 +19,7 @@ const fakeResult = {
   replyBody: "Spoštovani Marko, ...",
 };
 
-let lastBody: any = null;
+let lastBody: Record<string, any> = {}; // eslint-disable-line @typescript-eslint/no-explicit-any
 let mode: "ok" | "refusal" | "badjson" | "401" = "ok";
 const server = http.createServer((req, res) => {
   let data = "";
